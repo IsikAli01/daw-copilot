@@ -1,0 +1,143 @@
+{
+  "schema": "dawcopilot/v0",
+  "actions": [
+    {
+      "type": "create_track",
+      "name": "Copilot Chords"
+    },
+    {
+      "type": "add_fx",
+      "track": "Copilot Chords",
+      "fx_name": "ReaSynth"
+    },
+    {
+      "type": "create_midi_clip",
+      "track": "Copilot Chords",
+      "name": "Dm7 G7 Cmaj7 Am7",
+      "start_qn": 0.0,
+      "length_qn": 16.0,
+      "notes": [
+        {
+          "pitch": 50,
+          "velocity": 90,
+          "start_qn": 0.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 62,
+          "velocity": 90,
+          "start_qn": 0.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 65,
+          "velocity": 90,
+          "start_qn": 0.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 69,
+          "velocity": 90,
+          "start_qn": 0.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 72,
+          "velocity": 90,
+          "start_qn": 0.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 55,
+          "velocity": 90,
+          "start_qn": 4.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 67,
+          "velocity": 90,
+          "start_qn": 4.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 71,
+          "velocity": 90,
+          "start_qn": 4.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 74,
+          "velocity": 90,
+          "start_qn": 4.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 77,
+          "velocity": 90,
+          "start_qn": 4.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 48,
+          "velocity": 90,
+          "start_qn": 8.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 60,
+          "velocity": 90,
+          "start_qn": 8.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 64,
+          "velocity": 90,
+          "start_qn": 8.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 67,
+          "velocity": 90,
+          "start_qn": 8.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 71,
+          "velocity": 90,
+          "start_qn": 8.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 57,
+          "velocity": 90,
+          "start_qn": 12.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 69,
+          "velocity": 90,
+          "start_qn": 12.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 72,
+          "velocity": 90,
+          "start_qn": 12.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 76,
+          "velocity": 90,
+          "start_qn": 12.0,
+          "length_qn": 4.0
+        },
+        {
+          "pitch": 79,
+          "velocity": 90,
+          "start_qn": 12.0,
+          "length_qn": 4.0
+        }
+      ]
+    }
+  ]
+}
