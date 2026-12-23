@@ -161,6 +161,12 @@ function M.poll(req)
   elseif ended or reaper.time_precise() - req.started > MAX_SECONDS + 10 then
     req.error = failure(req)
     req.finished = 'error'
+  elseif not req.launched then -- the shell creates status.txt as soon as it starts
+    req.launched = json.read_file(path(req.id .. 'status.txt')) ~= nil
+    if not req.launched and reaper.time_precise() - req.started > 15 then
+      req.error = { kind = 'connection', message = 'curl başlatılamadı (' .. reaper.GetOS() .. ', ' .. dir .. ')' }
+      req.finished = 'error'
+    end
   end
   if req.finished then cleanup(req.id) end
   return req.finished or 'running'
