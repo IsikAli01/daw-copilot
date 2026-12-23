@@ -4,8 +4,8 @@
 local json = require('dc_json')
 local M = {}
 
-M.MODEL = 'claude-opus-5-6'
-M.EFFORT = 'low' -- low = fastest answers; medium/high = deeper thinking
+M.MODEL = 'claude-haiku-5-5' -- 'claude-opus-5-6' answers better, at about 40x the price
+M.EFFORT = 'medium' -- low = fastest answers; high = deeper thinking
 M.MAX_TOKENS = 16000
 M.URL = 'https://api.anthropic.com/v1/messages'
 local MAX_SECONDS = 300
@@ -23,7 +23,7 @@ local function path(name) return dir .. sep .. name end
 
 function M.has_key()
   local s = json.read_file(AUTH)
-  return s ~= nil and s:find('x-api-key: %S+') ~= nil
+  return s ~= nil and s:find('x%-api%-key: %S+') ~= nil
 end
 
 function M.set_key(key)

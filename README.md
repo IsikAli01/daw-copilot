@@ -8,7 +8,7 @@ DAW'dan bağımsız bir yapay zeka asistanı. Model yalnızca ortak formatı (`d
 **Kurulum**
 1. [platform.claude.com](https://platform.claude.com) üzerinde bir API anahtarı oluştur ve hesaba kredi yükle. Bu, claude.ai aboneliğinden ayrı ücretlendirilir.
 2. REAPER'da Actions > Show action list > New action > Load ReaScript ile `reaper/DawCopilot_Assistant.lua` dosyasını seç ve çalıştır.
-3. İlk soruda açılan pencereye anahtarı yapıştır.
+3. İlk soruda açılan pencerede kutuya tıkla ve anahtarı yapıştır.
 
 **Neler yapabilir**
 - REAPER'ın işleyişi ve projendeki sorunlar hakkında soruları cevaplar (routing, FX, kayıt, otomasyon, render...).
@@ -18,9 +18,9 @@ DAW'dan bağımsız bir yapay zeka asistanı. Model yalnızca ortak formatı (`d
 - Sesi duyamaz; yalnızca ayarları ve meter tepe değerlerini görür.
 
 **Bilmen gerekenler**
-- Soru sorduğunda proje, track, FX ve marker adları, ayarlar ve gerekirse MIDI notaları Claude API'sine gider. Ses dosyaları gönderilmez. Kullanılan model (`claude-opus-5-6`) için Anthropic verileri 30 gün saklar.
+- Soru sorduğunda proje, track, FX ve marker adları, ayarlar ve gerekirse MIDI notaları Claude API'sine gider. Ses dosyaları gönderilmez. Gönderilen veriler için Anthropic'in API saklama politikası geçerlidir.
 - Anahtar bu repoda değil, REAPER resource klasöründeki `DawCopilot/auth.conf` dosyasında düz metin olarak durur. Kimseyle paylaşma.
-- Model ve düşünme seviyesi `reaper/dc_claude.lua` dosyasının başındaki `MODEL` ve `EFFORT` ile değişir. `claude-haiku-5-5` çok daha ucuzdur.
+- Model ve düşünme seviyesi `reaper/dc_claude.lua` dosyasının başındaki `MODEL` ve `EFFORT` ile değişir. Varsayılan `claude-haiku-5-5` hızlı ve ucuzdur. `claude-opus-5-6` daha iyi cevap verir ama yaklaşık 40 kat pahalıdır ve veriler 30 gün saklanır.
 - Windows 10+ ve macOS ile gelen `curl` kullanılır; Python gerekmez.
 
 ## Klasörler

@@ -94,6 +94,10 @@ local function ask_for_key()
   local ok, key = reaper.GetUserInputs('DAW Copilot', 1, '*Claude API anahtarı (sk-ant-...):,extrawidth=260', '')
   if not ok then return false end
   if claude.set_key(key) then chat.need_key = false; return true end
+  if key == '' then
+    reaper.ShowMessageBox('Kutu boş kaldı. Önce kutuya tıkla, sonra anahtarı yapıştır.', 'DAW Copilot', 0)
+    return false
+  end
   reaper.ShowMessageBox('Bu bir Claude API anahtarına benzemiyor. Anahtar "sk-ant-" ile başlar.\n\n'
     .. 'platform.claude.com > API keys bölümünden oluşturabilirsin.', 'DAW Copilot', 0)
   return false
