@@ -1,5 +1,9 @@
 -- Minimal JSON encode/decode for DAW Copilot ReaScripts (Lua 5.4, no deps).
 local M = {}
+M.RAW = {}
+
+-- Embed an already encoded JSON string as is (keeps tool inputs byte-exact).
+function M.raw(s) return setmetatable({ s }, M.RAW) end
 
 local function esc(s)
   return s:gsub('[%c"\\]', function(c)
@@ -27,8 +31,12 @@ local function encode(v, indent, depth)
     if math.type(v) == 'integer' or (v == math.floor(v) and math.abs(v) < 1e15) then
       return string.format('%d', v)
     end
-    return string.format('%.10g', v)
+    for prec = 10, 17 do -- shortest form that round-trips exactly
+      local s = string.format('%.' .. prec .. 'g', v)
+      if tonumber(s) == v then return s end
+    end
   elseif t == 'string' then return '"' .. esc(v) .. '"'
+  elseif getmetatable(v) == M.RAW then return v[1]
   elseif t == 'table' then
     local nl, pad, pad2 = '', '', ''
     if indent then
@@ -73,7 +81,15 @@ function M.decode(s)
         local map = { b = '\b', f = '\f', n = '\n', r = '\r', t = '\t', ['"'] = '"', ['\\'] = '\\', ['/'] = '/' }
         if map[n] then out[#out + 1] = map[n]; pos = pos + 2
         elseif n == 'u' then
-          out[#out + 1] = utf8.char(tonumber(s:sub(pos + 2, pos + 5), 16)); pos = pos + 6
+          local cp = tonumber(s:sub(pos + 2, pos + 5), 16) or err('bad \\u escape')
+          pos = pos + 6
+          if cp >= 0xD800 and cp <= 0xDBFF then -- surrogate pair
+            local lo = tonumber(s:match('^\\u(%x%x%x%x)', pos) or '', 16)
+            if lo and lo >= 0xDC00 and lo <= 0xDFFF then
+              cp = 0x10000 + (cp - 0xD800) * 0x400 + (lo - 0xDC00); pos = pos + 6
+            else cp = 0xFFFD end
+          elseif cp >= 0xDC00 and cp <= 0xDFFF then cp = 0xFFFD end
+          out[#out + 1] = utf8.char(cp)
         else err('bad escape') end
       else out[#out + 1] = c; pos = pos + 1 end
     end
@@ -118,12 +134,12 @@ function M.decode(s)
 end
 
 function M.read_file(path)
-  local f = io.open(path, 'r'); if not f then return nil end
+  local f = io.open(path, 'rb'); if not f then return nil end
   local s = f:read('a'); f:close(); return s
 end
 
 function M.write_file(path, s)
-  local f = assert(io.open(path, 'w')); f:write(s); f:close()
+  local f = assert(io.open(path, 'wb')); f:write(s); f:close()
 end
 
 return M
